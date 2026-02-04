@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصدقة وتأثيرها</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: right;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            margin: 20px 0;
+            text-align: center;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        section {
+            display: none;
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        section.active {
+            display: block;
+        }
+        .quote {
+            font-style: italic;
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-left: 5px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>الصدقة وتأثيرها في الدنيا والآخرة</h1>
+        <p>استكشف فوائد الصدقة في حياتنا اليومية وفي الآخرة</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('intro')">المقدمة</button>
+        <button onclick="showSection('dunya')">تأثيرها في الدنيا</button>
+        <button onclick="showSection('akhira')">تأثيرها في الآخرة</button>
+        <button onclick="showRandomQuote()">اقتباس عشوائي</button>
+    </nav>
+
+    <section id="intro" class="active">
+        <h2>المقدمة</h2>
+        <p>الصدقة هي من أفضل الأعمال في الإسلام، حيث تطهر النفس وتزيد من البركة. في هذا الموقع، سنستعرض تأثيرها في الدنيا والآخرة بناءً على القرآن والسنة.</p>
+    </section>
+
+    <section id="dunya">
+        <h2>تأثير الصدقة في الدنيا</h2>
+        <p>الصدقة تؤدي إلى زيادة البركة في المال والصحة والعلاقات:</p>
+        <ul>
+            <li><strong>البركة في المال:</strong> كما في قوله تعالى: "وَمَا أَنفَقْتُم مِّن شَيْءٍ فَهُوَ يُخْلِفُهُ" (سورة سبأ: 39).</li>
+            <li><strong>الشفاء والحماية:</strong> الصدقة تكفر السيئات وتحمي من البلاء.</li>
+            <li><strong>السعادة الاجتماعية:</strong> تساعد في بناء المجتمع وتقلل من الفقر.</li>
+        </ul>
+    </section>
+
+    <section id="akhira">
+        <h2>تأثير الصدقة في الآخرة</h2>
+        <p>في الآخرة، تكون الصدقة سببًا للنجاة والفوز بالجنة:</p>
+        <ul>
+            <li><strong>الجنة:</strong> "مَنْ تَصَدَّقَ بِعَدْلِ تَمْرَةٍ مِنْ كَسْبٍ طَيِّبٍ" (رواه البخاري).</li>
+            <li><strong>الحماية من النار:</strong> تكون ظلًا يوم القيامة.</li>
+            <li><strong>الأجر الدائم:</strong> الصدقة لا تنقطع أجرها حتى بعد الموت.</li>
+        </ul>
+    </section>
+
+    <div id="quote-display" class="quote" style="display: none;"></div>
+
+    <script>
+        function showSection(sectionId) {
+            // إخفاء جميع الأقسام
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // عرض القسم المحدد
+            document.getElementById(sectionId).classList.add('active');
+            
+            // إخفاء الاقتباس إذا كان ظاهرًا
+            document.getElementById('quote-display').style.display = 'none';
+        }
+
+        function showRandomQuote() {
+            const quotes = [
+                "الصدقة تطفئ الخطيئة كما يطفئ الماء النار. (رواه الترمذي)",
+                "ما نقص مال من صدقة. (رواه مسلم)",
+                "إن الصدقة لتطفئ الغضب وتدفع البلاء. (رواه الطبراني)"
+            ];
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            const quoteDiv = document.getElementById('quote-display');
+            quoteDiv.textContent = randomQuote;
+            quoteDiv.style.display = 'block';
+            
+            // إخفاء الأقسام الأخرى
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+        }
+    </script>
+</body>
+</html>
